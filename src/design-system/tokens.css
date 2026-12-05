@@ -1,0 +1,398 @@
+/*
+ * Mirat DS — tokens.
+ *
+ * Everything lives under `.ds` so the system can sit inside an app that has
+ * its own styles. In a fresh site put `class="ds"` on <html> (or <body>).
+ * Dark theme: `data-theme="dark"` on <html> (same switch the portfolio uses).
+ *
+ * Names follow shadcn / Fluid Functionalism on purpose (background, foreground,
+ * card, muted-foreground, border, surface-1..8, shadow-1..8, hover, focus-ring),
+ * so every component in src/components/ui works inside `.ds` unchanged, and any
+ * coding agent already knows what `bg-card` or `text-muted-foreground` mean.
+ *
+ * Sources of the values:
+ *  - designbookmark.com: iOS system grays, translucent borders, Inter, 1.25rem
+ *    panels, 0.5rem buttons, 72rem container, 60px/1 display.
+ *  - fluidfunctionalism.com: 8 surface steps, layered shadow ladder, 4/6/8/12/16
+ *    radius ladder, hover over fluid motion.
+ *  - uberdesigner.ai/library: the colour-variable architecture (roles first, flat
+ *    neutrals, text as one ink at three opacities, no accent). See "Colour" below.
+ */
+
+.ds {
+  color-scheme: light;
+
+  /* ---- Colour, layer 1: ROLES ----
+     Architecture from uberdesigner.ai/library (roles, one ink at three opacities) and light-mode
+     values from awwwards.com/directory (grey page, white panels, soft #222 ink, #ededed hairline).
+     Few variables named by role, flat neutrals, NO accent colour.
+       bg      3 steps: page (grey), panel (white), control (grey)
+       ink     one RGB triplet; text, hover and pressed layers are alphas of it
+       stroke  2 opaque greys: strong and hairline
+       status  negative and positive (plus warning)
+     Dark mode swaps these same names and nothing else; components never see the switch. */
+  --ink-rgb: 34 34 34; /* the ink as a triplet, like awwwards --color-primary-rgb */
+  --bg-primary: #f8f8f8;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f3f3f3;
+  --text-primary: rgb(var(--ink-rgb));
+  --text-secondary: rgb(var(--ink-rgb) / 0.64);
+  --text-tertiary: rgb(var(--ink-rgb) / 0.36);
+  --stroke-primary: #a7a7a7;
+  --stroke-secondary: #ededed;
+  --hover-layer: rgb(var(--ink-rgb) / 0.05);
+  --active-layer: rgb(var(--ink-rgb) / 0.09);
+  --negative: #fa5d29; /* awwwards --color-errors */
+  --positive: #17784e;
+  --warning: #b45309;
+
+  /* ---- Colour, layer 2: shadcn / Fluid names, all ALIASES of layer 1 ----
+     Components and Tailwind utilities use these; nothing here holds a raw colour. */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --muted-foreground: var(--text-secondary);
+  --faint-foreground: var(--text-tertiary);
+  --card: var(--bg-secondary);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-secondary);
+  --popover-foreground: var(--text-primary);
+  --secondary: var(--bg-tertiary);
+  --secondary-foreground: var(--text-primary);
+  --muted-surface: var(--bg-secondary);
+  --primary: var(--text-primary);
+  --primary-foreground: var(--bg-primary);
+  --primary-hover: color-mix(in srgb, var(--text-primary) 88%, var(--bg-primary));
+  --accent: var(--bg-tertiary);
+  --accent-foreground: var(--text-primary);
+  --border: var(--stroke-secondary);
+  --border-strong: var(--stroke-primary);
+  --input: var(--stroke-secondary);
+
+  /* Surface ladder: higher number = nearer the reader. Light: page grey, control grey, then white. */
+  --surface-1: var(--bg-primary);
+  --surface-2: var(--bg-tertiary);
+  --surface-3: var(--bg-secondary);
+  --surface-4: var(--bg-secondary);
+  --surface-5: var(--bg-secondary);
+  --surface-6: var(--bg-secondary);
+  --surface-7: var(--bg-secondary);
+  --surface-8: var(--bg-secondary);
+
+  /* Interaction washes: alphas of the ink, so they work on any surface. */
+  --hover: var(--hover-layer);
+  --active: var(--active-layer);
+  --selected: #e6e6e6; /* awwwards toggle-off / secondary button fill */
+  --segment-selected: var(--bg-secondary);
+  --tint: var(--hover-layer);
+  --tint-hover: rgb(var(--ink-rgb) / 0.06);
+
+  /* Status. Washes are alphas of the status colour. */
+  --destructive: var(--negative);
+  --destructive-light: color-mix(in srgb, var(--negative) 8%, var(--bg-primary));
+  --success: var(--positive);
+  --info: var(--text-primary); /* informational = neutral ink, never a blue */
+  --destructive-wash: color-mix(in srgb, var(--negative) 15%, transparent);
+  --destructive-wash-hover: color-mix(in srgb, var(--negative) 25%, transparent);
+  --success-wash: #e0f4d9; /* awwwards --alert-green */
+  --warning-wash: #fff083; /* awwwards --alert-yellow */
+  --info-wash: var(--hover-layer);
+
+  /* Keyboard focus ring (buttons, segments, links) is the ink itself. No accent colour exists.
+     Fields, panes and selects have no stroke when active: their fill steps darker instead. */
+  --focus-ring: var(--text-primary);
+  /* Compatibility only: Fluid components read these; they resolve to the ink. */
+  --fluid-accent: var(--text-primary);
+  --fluid-accent-foreground: var(--bg-primary);
+
+  /* ---- Shadow ladder (Fluid): ring + stacked soft drops ---- */
+  --shadow-color: rgb(0 0 0 / 0.06);
+  --shadow-1: 0 0 0 1px var(--shadow-color);
+  --shadow-2: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color);
+  --shadow-3: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color);
+  --shadow-4: var(--shadow-3), 0 6px 6px -3px var(--shadow-color);
+  --shadow-5: var(--shadow-4), 0 12px 12px -6px var(--shadow-color);
+  --shadow-6: var(--shadow-5), 0 24px 24px -12px var(--shadow-color);
+  --shadow-7: var(--shadow-6), 0 48px 48px -24px var(--shadow-color);
+  --shadow-8: var(--shadow-7), 0 96px 96px -48px var(--shadow-color);
+
+  /* ---- Type ---- */
+  --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* App scale (dense UI, matches Fluid components) */
+  --fs-body: 13px;
+  --lh-body: 20px;
+  --fs-caption: 12px;
+  --lh-caption: 16px;
+  --fs-micro: 11px;
+  --lh-micro: 14px;
+  --fs-subtitle: 14px;
+  --lh-subtitle: 20px;
+  --fs-title: 16px;
+  --lh-title: 22px;
+  --fs-display: 28px;
+  --lh-display: 34px;
+
+  /* Site scale (marketing pages). Use the .ds-* classes below, not raw values. */
+  --ds-fs-hero: clamp(2.5rem, 6vw, 3.75rem); /* 60px at desktop, lh 1 */
+  --ds-fs-h2: clamp(1.75rem, 3.5vw, 2.25rem);
+  --ds-fs-h3: 1.5rem;
+  --ds-fs-lead: 1.125rem;
+  --ds-fs-body: 1rem;
+  --ds-fs-small: 0.875rem;
+  --ds-tracking-tight: -0.03em;
+
+  /* ---- Shape ---- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px; /* buttons, inputs */
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-panel: 20px; /* cards, panels */
+  --radius-pill: 999px;
+
+  /* ---- Layout ---- */
+  --ds-container: 72rem;
+  --ds-gutter: clamp(16px, 4vw, 32px);
+  --ds-section-y: clamp(64px, 10vw, 120px);
+
+  /* App shell (measured on designbookmark.com/design/inspiration):
+     max 1440 centred, 16 padding, 8 gap, 220 sidebar from 1024px,
+     panels r20 with 20 padding, cards in a container-query grid. */
+  --ds-shell-max: 1440px;
+  --ds-shell-pad: 16px;
+  --ds-shell-gap: 8px;
+  --ds-sidebar-w: 220px;
+  --ds-panel-pad: 20px;
+  --ds-grid-gap-x: 12px;
+  --ds-grid-gap-y: 24px;
+  --ds-media-ratio: 16 / 10;
+  --ds-bp-sidebar: 1024px; /* viewport: sidebar appears */
+  /* Container widths (of the panel content box) where columns change:
+     2 cols >= 672, 3 cols >= 896, 4 cols >= 1024. Used in @container rules. */
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 80ms; /* colour/hover */
+  --dur-moderate: 160ms; /* menus, tabs */
+  --dur-slow: 240ms; /* panels, sheets */
+
+  /* ---- Z ---- */
+  --z-sticky: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-popover: 60;
+  --z-tooltip: 70;
+
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="dark"] .ds,
+.ds[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Layer 1 swaps; layer 2 follows by itself. */
+  --bg-primary: #000000;
+  --bg-secondary: #0d0d0d;
+  --bg-tertiary: #1c1c1e;
+  --ink-rgb: 255 255 255; /* text, hover and pressed layers follow the ink */
+  --stroke-primary: #ffffff52;
+  --stroke-secondary: #ffffff1f;
+  --negative: #f2557a;
+  --positive: #34d399;
+  --warning: #fbbf24;
+
+  /* Aliases that differ in dark: floating surfaces lift to the control step,
+     and the surface ladder climbs in lightness instead of staying white. */
+  --popover: var(--bg-tertiary);
+  --selected: #2c2c2e;
+  --segment-selected: #3a3a3c;
+  --accent: #2c2c2e;
+  --surface-1: #121212;
+  --surface-2: #1c1c1e;
+  --surface-3: #232325;
+  --surface-4: #2c2c2e;
+  --surface-5: #333335;
+  --surface-6: #3a3a3c;
+  --surface-7: #414143;
+  --surface-8: #48484a;
+  --destructive-light: color-mix(in srgb, var(--negative) 14%, var(--bg-primary));
+  --destructive-wash: color-mix(in srgb, var(--negative) 20%, transparent);
+  --destructive-wash-hover: color-mix(in srgb, var(--negative) 30%, transparent);
+  --success-wash: color-mix(in srgb, var(--positive) 18%, transparent);
+  --warning-wash: color-mix(in srgb, var(--warning) 18%, transparent);
+
+  --shadow-color: rgb(0 0 0 / 0.5);
+}
+
+/* ------------------------------------------------------------------ */
+/* Semantic type classes. Agents: use these for headings and copy,     */
+/* not ad-hoc text-[..px] values.                                      */
+/* ------------------------------------------------------------------ */
+.ds .ds-hero {
+  color: var(--foreground);
+  font-size: var(--ds-fs-hero);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: var(--ds-tracking-tight);
+  text-wrap: balance;
+}
+.ds .ds-h2 {
+  color: var(--foreground);
+  font-size: var(--ds-fs-h2);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: var(--ds-tracking-tight);
+  text-wrap: balance;
+}
+.ds .ds-h3 {
+  color: var(--foreground);
+  font-size: var(--ds-fs-h3);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ds .ds-lead {
+  font-size: var(--ds-fs-lead);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.ds .ds-body {
+  font-size: var(--ds-fs-body);
+  line-height: 1.6;
+}
+.ds .ds-small {
+  font-size: var(--ds-fs-small);
+  line-height: 1.5;
+}
+.ds .ds-eyebrow {
+  color: var(--faint-foreground);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 500;
+}
+.ds .ds-container {
+  width: 100%;
+  max-width: var(--ds-container);
+  margin-inline: auto;
+  padding-inline: var(--ds-gutter);
+}
+.ds .ds-section {
+  padding-block: var(--ds-section-y);
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout A: app shell (directory, catalogue, dashboard)               */
+/*   .ds-shell > .ds-sidebar + .ds-main > .ds-panel > .ds-cards        */
+/* Layout B: marketing page  .ds-section > .ds-container (72rem)       */
+/* ------------------------------------------------------------------ */
+.ds .ds-shell {
+  display: flex;
+  gap: var(--ds-shell-gap);
+  width: 100%;
+  max-width: var(--ds-shell-max);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: var(--ds-shell-pad);
+}
+.ds .ds-sidebar {
+  display: none;
+  flex-shrink: 0;
+  position: sticky;
+  top: var(--ds-shell-pad);
+  width: var(--ds-sidebar-w);
+  height: calc(100vh - 2 * var(--ds-shell-pad));
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--card);
+}
+@media (min-width: 1024px) {
+  .ds .ds-sidebar {
+    display: block;
+  }
+}
+.ds .ds-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ds-shell-gap);
+  min-width: 0;
+}
+.ds .ds-panel {
+  container-type: inline-size;
+  border-radius: var(--radius-panel);
+  background: var(--card);
+  padding: var(--ds-panel-pad);
+}
+@media (max-width: 767px) {
+  .ds .ds-shell {
+    padding-inline: 0;
+  }
+  .ds .ds-panel {
+    border-radius: 0;
+  }
+}
+.ds .ds-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--ds-grid-gap-x);
+  row-gap: var(--ds-grid-gap-y);
+}
+@container (min-width: 672px) {
+  .ds .ds-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 896px) {
+  .ds .ds-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (min-width: 1024px) {
+  .ds .ds-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ds .ds-media {
+  aspect-ratio: var(--ds-media-ratio);
+  overflow: hidden;
+  background: var(--secondary);
+}
+
+/* Headings inside .ds always use the DS font, even if the host app styles
+   bare h1-h3 (this portfolio sets them to a serif at weight 400). */
+.ds h1,
+.ds h2,
+.ds h3 {
+  font-family: var(--font-sans);
+  font-synthesis-weight: auto;
+}
+.ds .ds-hero,
+.ds .ds-h2,
+.ds .ds-h3 {
+  font-weight: 600 !important;
+}
+
+/* Focus: one visible ring everywhere, keyboard only.
+   Lives in `@layer base` with :where() so Tailwind utilities (the `utilities` layer)
+   always beat it. Unlayered CSS beats every layer, so this rule must NOT be unlayered:
+   a component that draws its own ring (pane, field wrapper, segmented item) switches
+   this one off with `outline-none` on the inner element. One focus state per control. */
+@layer base {
+  .ds :where(:focus-visible) {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
